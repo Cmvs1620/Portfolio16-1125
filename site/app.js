@@ -8,6 +8,15 @@ else {
   $$('video').forEach(v => io.observe(v));
 }
 
+// Showreel: plays muted, the button or a click on the film turns sound on
+{
+  const v = document.querySelector('.reel-v'), b = document.querySelector('.snd');
+  const set = on => { v.muted = !on; b.textContent = on ? 'Sound off' : 'Sound on'; b.setAttribute('aria-pressed', on); if (on) v.play().catch(() => {}); };
+  b.addEventListener('click', () => set(v.muted));
+  v.addEventListener('click', () => set(v.muted));
+  if (still) b.hidden = true;
+}
+
 // Cases: each project is a dialog with its own #link
 let opener = null;
 const openCase = (id, from) => { if (from) opener = from; if (location.hash === '#' + id) sync(); else location.hash = id; };
